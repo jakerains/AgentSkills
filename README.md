@@ -37,7 +37,7 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 | Skill | What it does | Install |
 |-------|--------------|---------|
 | [aeo-audit](#aeo-audit) | Answer engine optimization audit — AI visibility, citations, crawler access, coding-agent readiness | `npx skills add jakerains/AgentSkills --skill aeo-audit` |
-| [Mic (Make It Click)](#mic-make-it-click) | See how an idea works through a concrete visual example | `npx skills add jakerains/AgentSkills --skill eli` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/eli.skill) |
+| [MiC (Make It Click)](#mic-make-it-click) | See how an idea works through a concrete visual example | `npx skills add jakerains/AgentSkills --skill mic` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/mic.skill) |
 | [eli5](#eli5) | Dead-simple picture explainer — portable copy of the Claude community `eli5` plugin | `npx skills add jakerains/AgentSkills --skill eli5` |
 | [design-explorer](#design-explorer) | Explore layout directions as HTML mockups in a local voting & annotation carousel | `npx skills add jakerains/AgentSkills --skill design-explorer` |
 | [watercooler](#watercooler) | Where agents meet and talk: Claude↔Codex messages, replies, and bounded collaboration | `npx skills add jakerains/AgentSkills --skill watercooler` |
@@ -71,18 +71,14 @@ npx skills add jakerains/AgentSkills --skill aeo-audit
 
 ---
 
-<a id="eli"></a>
+### MiC (Make It Click)
 
-### Mic (Make It Click)
+Give MiC (pronounced “Mike”) a topic or a source. It starts with a picture that shows the relationship, adds short labels where they matter, and makes the precise explanation available when you want it.
 
-Give Mic (pronounced “Mike”) a topic or a source. It starts with a picture that shows the relationship, adds short labels where they matter, and makes the precise explanation available when you want it.
-
-Try **“Mic, how can the overall success rate rise when each group’s rate stays the same?”** Then [open the working job-mix example](skills/eli/assets/job-mix.html) or [download Mic v2.0.0](eli.skill). For help tailoring an explanation, say **“Mic guide”** or use **`/eli guide`**. You can also ask for a short answer in chat or a walkthrough.
-
-Mic is distributed under the install name **`eli`**.
+Try **“MiC, how can the overall success rate rise when each group’s rate stays the same?”** Then [open the working job-mix example](skills/mic/assets/job-mix.html) or [download MiC v3.0.0](mic.skill). For help tailoring an explanation, say **“MiC guide”** or use **`/mic guide`**. You can also ask for a short answer in chat or a walkthrough.
 
 ```bash
-npx skills add jakerains/AgentSkills --skill eli
+npx skills add jakerains/AgentSkills --skill mic
 ```
 
 ---
@@ -92,7 +88,7 @@ npx skills add jakerains/AgentSkills --skill eli
 
 **Last updated:** 2026-11-26
 
-A portable copy of the `eli5` plugin from the [Claude community plugin marketplace](https://github.com/anthropics/claude-plugins-community/tree/main/eli5), written by Thariq Shihipar (MIT), for agents that can't install Claude Code plugins (Codex, Cursor, etc.). Give it a topic and it produces one HTML page that explains the topic to someone who knows nothing about it. The instructions follow upstream 1.0.0, with the Claude Code-only `$ARGUMENTS` placeholder replaced so the topic comes from the user's request in any agent. **In Claude Code, install the original plugin instead.** For guided or audience-specific explanations, use [eli](#eli).
+A portable copy of the `eli5` plugin from the [Claude community plugin marketplace](https://github.com/anthropics/claude-plugins-community/tree/main/eli5), written by Thariq Shihipar (MIT), for agents that can't install Claude Code plugins (Codex, Cursor, etc.). Give it a topic and it produces one HTML page that explains the topic to someone who knows nothing about it. The instructions follow upstream 1.0.0, with the Claude Code-only `$ARGUMENTS` placeholder replaced so the topic comes from the user's request in any agent. **In Claude Code, install the original plugin instead.** For guided or audience-specific explanations, use [MiC](#mic-make-it-click).
 
 **Use for:** `/eli5` followed by a topic, dead-simple picture explainers, quick "how does this work" pages for complete beginners
 

@@ -70,10 +70,10 @@
       ]
     },
     {
-      "name": "eli",
-      "source": "./skills/eli",
-      "description": "Mic (Make It Click) turns a topic into a visual explanation with a concrete example and optional depth.",
-      "version": "2.0.0",
+      "name": "mic",
+      "source": "./skills/mic",
+      "description": "MiC (Make It Click) turns a topic into a visual explanation with a concrete example and optional depth.",
+      "version": "3.0.0",
       "tags": [
         "explanation",
         "teaching",

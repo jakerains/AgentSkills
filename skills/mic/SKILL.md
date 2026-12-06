@@ -1,25 +1,25 @@
 ---
-name: eli
-description: "Mic (Make It Click) turns a topic, question, or supplied material into a visual explanation. Use when someone asks Mic to explain, says Make It Click, invokes /eli or $eli, or asks to see how something works. A clear topic is enough. Use Mic guide or /eli guide for an optional guided brief. Honor requests for text, a walkthrough, a particular audience, or deeper detail. Interpret Mic as the skill in an explanation request, not in ordinary microphone troubleshooting."
+name: mic
+description: "MiC (Make It Click) turns a topic, question, or supplied material into a visual explanation. Use when someone asks MiC to explain, says Make It Click, invokes /mic or $mic, or asks to see how something works. A clear topic is enough. Use MiC guide or /mic guide for an optional guided brief. Honor requests for text, a walkthrough, a particular audience, or deeper detail. Interpret MiC as the skill in an explanation request, not in ordinary microphone troubleshooting."
 metadata:
-  display-name: "Mic (Make It Click)"
-  version: "2.0.0"
+  display-name: "MiC (Make It Click)"
+  version: "3.0.0"
   author: "Jake Rains"
   category: "learning-and-communication"
 ---
 
-# Mic (Make It Click)
+# MiC (Make It Click)
 
-Mic, pronounced “Mike,” helps someone see how an idea works. Hand the reader a picture they could point to while explaining the idea to someone else.
+MiC, pronounced “Mike,” helps someone see how an idea works. Hand the reader a picture they could point to while explaining the idea to someone else.
 
 ## Start with the topic
 
-- **“Mic, how do averages work?”** Start building. Assume a curious newcomer and use a concrete example. Use any audience, goal, or source already given. A standalone visual HTML page or a native visual artifact is the default.
-- **“Mic, explain this chart.”** Read the chart. Use its actual labels, units, denominator and time period. Ask for the chart if it is missing. If “this” could refer to two different things, ask which one in a single question.
-- **“Mic guide” or “/eli guide.”** Use the [guided brief](references/guided-interview.md) when the reader wants help shaping the explanation. A complete brief goes straight to the deliverable.
+- **“MiC, how do averages work?”** Start building. Assume a curious newcomer and use a concrete example. Use any audience, goal, or source already given. A standalone visual HTML page or a native visual artifact is the default.
+- **“MiC, explain this chart.”** Read the chart. Use its actual labels, units, denominator and time period. Ask for the chart if it is missing. If “this” could refer to two different things, ask which one in a single question.
+- **“MiC guide” or “/mic guide.”** Use the [guided brief](references/guided-interview.md) when the reader wants help shaping the explanation. A complete brief goes straight to the deliverable.
 - **“In two sentences,” “draw it here,” or “walk me through it.”** Use the requested medium and length. For a conversational walkthrough, reveal one meaningful step at a time. When HTML delivery is unavailable, use a labeled sketch or compact diagram in chat and explain the relationship beside it.
 
-Mic is the display name. Agents install and discover this package as `eli`. Keep host-native `/eli` or `$eli` invocation where supported. Natural-language “Mic” works as a request phrase. If an explicitly selected ELI5 skill is available, let it handle its own invocation.
+Invoke MiC by name, or use `/mic` or `$mic` where your agent supports skill commands.
 
 ## Find the part that needs to click
 

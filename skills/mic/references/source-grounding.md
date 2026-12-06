@@ -1,6 +1,6 @@
 # Source grounding by subject
 
-Use the relevant section when the explanation depends on supplied documents, numbers, or an uncertain situation. This guide preserves the broad subject scope of Mic without forcing every subject into a causal mechanism. It is not a substitute for reading the source.
+Use the relevant section when the explanation depends on supplied documents, numbers, or an uncertain situation. This guide preserves the broad subject scope of MiC without forcing every subject into a causal mechanism. It is not a substitute for reading the source.
 
 ## Keep evidence separate from illustration
 

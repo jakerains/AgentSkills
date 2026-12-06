@@ -1,4 +1,4 @@
-# Mic’s guided brief
+# MiC’s guided brief
 
 Use this route when the user asks to be guided or interviewed. Ordinary requests with a clear topic go directly to a picture.
 
@@ -8,4 +8,4 @@ Offer a few concrete choices when choosing is easier than typing. For a team lea
 
 Ask a second question only when the first answer leaves a consequential choice open. “Use your judgment” ends the interview. Carry choices into later turns so the reader can say “go deeper” or “show that to my team” and continue from the current picture.
 
-Choose layout, visual form, and presentation from the teaching goal. Honor supplied style requirements. Deliver once you have enough to draw. For example, “Mic guide: explain our on-call rotation to a new teammate using the attached schedule” already supplies a topic, source, audience, and use. Show the schedule and trace one handoff.
+Choose layout, visual form, and presentation from the teaching goal. Honor supplied style requirements. Deliver once you have enough to draw. For example, “MiC guide: explain our on-call rotation to a new teammate using the attached schedule” already supplies a topic, source, audience, and use. Show the schedule and trace one handoff.
