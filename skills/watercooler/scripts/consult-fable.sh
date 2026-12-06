@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Explicit Fable 5.1 frontier-advisory lane. This wrapper never selects another model.
+# Fable advisor lane. Claude Code resolves the rolling alias on each consultation.
 
 set -euo pipefail
 

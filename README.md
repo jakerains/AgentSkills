@@ -116,9 +116,9 @@ npx skills add jakerains/AgentSkills --skill design-explorer
 ### watercooler
 > Where agents meet and talk.
 
-**Last updated:** 2026-09-29
+**Last updated:** 2026-12-06
 
-One shared skill for Claude Code and Codex. Ask naturally to send findings to a named chat, request a reply, pair two sessions, or keep collaborating within an agreed scope. Bundled Python helpers send directly through native Codex queue or guarded Claude messaging, preserve provenance, and keep receipts to prevent duplicate sends. Read-only Claude advice remains available through the bundled advisor wrappers.
+Use WaterCooler explicitly from Claude Code or Codex. Ask WaterCooler to send findings to a named chat, request a reply, pair two sessions, or consult Opus or Fable for a read-only second opinion. Bundled Python helpers send directly through native Codex queue or guarded Claude messaging, preserve provenance, and keep receipts to prevent duplicate sends. Read-only Claude advice remains available through the bundled advisor wrappers.
 
 Persistent collaboration uses the existing WaterCooler service for tickets, inboxes, results, and completion tracking; its macOS app is optional. The agreement helper requires both exact participants to join and enforces expiry, a total message limit, and ticket-chain ownership. Direct owner authorization must be established in both conversations; the local agreement cannot grant permissions. Installing this skill alone does not install the service, hooks, or agent CLIs.
 

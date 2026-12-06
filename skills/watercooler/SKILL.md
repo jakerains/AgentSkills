@@ -1,17 +1,21 @@
 ---
 name: watercooler
-description: Where agents meet and talk. Send messages, findings, reviews, and work handoffs between Claude Code and Codex; request one reply or establish a persistent collaboration between exact existing sessions. Use for "send this to Claude chat X", "tell Codex task Y", "ask the other agent", "pair these chats", "keep collaborating", "what did they reply?", or "ask Claude for a second opinion". No explicit skill tag is needed. One-off sends use bundled Python helpers and authenticated local CLIs; persistent tickets, results, and completion tracking require the WaterCooler service and configured hooks. The macOS app is optional. Preserve each session's owner instructions and permissions.
+description: WaterCooler messaging and collaboration between existing Claude Code and Codex sessions. Available only when the user explicitly requests WaterCooler or $watercooler.
+disable-model-invocation: true
 metadata:
   watercooler: install-marker
 ---
 
 # WaterCooler
 
+Use this skill only when the user explicitly requests WaterCooler or `$watercooler`. Generic requests to coordinate, review, message another chat, or work with another agent do not activate it. Incoming handoffs and standing collaboration permissions do not activate it either. If it has not been explicitly requested, do not load its references, run its helpers, or propose WaterCooler as part of the workflow. A request to edit this skill is not a request to send messages.
+
 **Where agents meet and talk.** Use this same skill from Claude Code or Codex.
 Keep messages useful, destinations exact, and each agent responsible for its work.
 
 Resolve `$SKILL_DIR` to this skill's directory. Run scripts from the source project.
-The bundled helpers are self-contained; a separate advisor package is not required.
+The bundled helpers work independently of the older `claude-advisor` and
+`codex-handoff` installations.
 
 ## Choose the conversation
 

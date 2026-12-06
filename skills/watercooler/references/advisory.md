@@ -46,7 +46,7 @@ non-interactive **print mode** (`claude -p`):
 Codex / ChatGPT desktop agent
   → bash scripts/consult-opus.sh | consult-fable.sh
     → scripts/consult-claude-model.sh
-      → claude -p "<full prompt>" --model opus|claude-fable-5-1 --output-format json ...
+      → claude -p "<full prompt>" --model opus|fable --output-format json ...
         ↳ first turn creates a session; later turns use --resume <session-id>
         → verified Markdown report on stdout + saved under docs/opus/ or docs/fable/
 ```
@@ -57,8 +57,7 @@ later consultations from the same Codex conversation, project directory, and mod
 lane. The hardened runner then:
 
 1. Builds a fixed read-only advisor instruction plus your advisory request.
-2. Invokes `claude -p` with the rolling `opus` alias or pinned
-   `claude-fable-5-1` model ID.
+2. Invokes `claude -p` with the rolling `opus` or `fable` alias.
 3. Uses Claude restricted mode, exposes only `Read`, `Grep`, and `Glob`, denies
    modifying/executing/network/delegating tools, and strips MCP servers.
 4. Parses the JSON response, verifies `modelUsage` matches the requested family, and
@@ -94,13 +93,10 @@ Typical uses include:
 If the user asks for an adversarial review, second opinion, red team, critique, deep
 review, synthesis, or general Claude advisor without naming a model, choose Opus.
 
-The Opus wrapper passes `--model opus`. In Claude Code, `opus` is a rolling alias for
-the latest Opus model; as of this update it resolves to `claude-opus-5`. Keep the alias
-instead of pinning `claude-opus-5` so future Opus upgrades flow through automatically.
-The hardened runner verifies that the response came from the Opus model family before
-accepting it.
+The Opus wrapper passes the rolling `--model opus` alias. The runner verifies the
+Opus family in `modelUsage` and records the version Claude returned.
 
-### Fable 5.1: rare frontier escalation
+### Fable: rare frontier escalation
 
 Fable is the exceptional, premium lane—not the default for content, strategy,
 learning, creativity, or synthesis. Use it only when:
@@ -121,11 +117,8 @@ right lane, use Opus and stop. If Fable is clearly justified, use Fable directly
 **Tiebreaker:** choose Opus. Escalate to Fable only for a true edge case or an explicit
 request.
 
-The Fable wrapper passes the full `--model claude-fable-5-1` identifier and accepts a
-report only when `modelUsage` identifies the Fable 5.1 family. Do not replace this pin
-with the rolling `fable` alias: the explicit model ID prevents an older Fable response
-from being accepted during the 5.1 transition. A pre-5.1 Fable session cannot silently
-continue as 5.1; start a new binding if exact-model verification rejects it.
+The Fable wrapper passes the rolling `--model fable` alias. The runner verifies the
+Fable family in `modelUsage` and records the version Claude returned.
 
 ### Neither lane: mechanical work
 
@@ -222,10 +215,10 @@ That runner:
 
 - Selects only the closed set `opus` or `fable`; public wrappers accept no model
   argument.
-- Uses the rolling Claude Code `--model opus` alias or the pinned
-  `--model claude-fable-5-1` identifier and requests structured JSON output.
-- Verifies `modelUsage` identifies the selected Opus family or specifically the Fable
-  5.1 family before accepting output.
+- Passes the rolling Claude Code alias (`--model opus` or `--model fable`) on every
+  consultation and requests structured JSON output.
+- Verifies that `modelUsage` identifies the requested family and records the resolved
+  model in the report.
 - Adds a lane-specific instruction: broad expert review and synthesis for Opus, rare
   frontier synthesis for Fable.
 - Runs in the current working directory so the advisor can inspect the active project.

@@ -269,7 +269,7 @@ class SendTests(unittest.TestCase):
     def test_resume_never_broadens_an_advisor(self):
         with patch.object(bridge, "run_cli") as run:
             with self.assertRaisesRegex(bridge.HandoffError, "read-only advisor"):
-                bridge.resume_local(local(name="watercooler:opus:review", live=False), "body", 30)
+                bridge.resume_local(local(name="claude-advisor:opus:review", live=False), "body", 30)
             state = bridge.state_root().parent / "threads" / "project" / "opus" / "review.json"
             bridge.write_json(state, {"session_id": SID})
             with self.assertRaisesRegex(bridge.HandoffError, "read-only advisor"):
@@ -331,7 +331,7 @@ if args[:2] == ["agents", "--json"]:
     print(json.dumps([{"sessionId": sid, "pid": 42}] if Path(os.environ["LIVE_FLAG"]).exists() else []))
 else:
     print(json.dumps({"type":"result", "subtype":"success", "is_error":False,
-        "session_id":sid, "modelUsage":{"claude-opus-5":{}}, "result":"# Recommendation\\nFixture report."}))
+        "session_id":sid, "modelUsage":{os.environ.get("FIXTURE_MODEL", "claude-opus-5"):{}}, "result":"# Recommendation\\nFixture report."}))
 ''')
             cli.chmod(0o755)
             env = dict(os.environ, PATH=str(fake) + os.pathsep + os.environ["PATH"],
@@ -348,6 +348,7 @@ else:
             self.assertEqual(len(consultations), 2)
             self.assertIn("--resume", consultations[1])
             for args in consultations:
+                self.assertEqual(args[args.index("--model") + 1], "opus")
                 self.assertEqual(args[args.index("--tools") + 1], "Read,Grep,Glob")
                 self.assertEqual(json.loads(args[args.index("--settings") + 1])["crossSessionInbound"], "refuse")
                 self.assertIn("--restricted", args)
@@ -357,6 +358,17 @@ else:
             self.assertIn("already live", third.stderr)
             calls = [json.loads(s) for s in (root / "calls.jsonl").read_text().splitlines()]
             self.assertEqual(sum(a[0] == "-p" for a in calls), 2)
+
+            fable_cmd = ["bash", str(script.with_name("consult-fable.sh")), "--thread", "fable-test", "Fixture prompt"]
+            wrong_family = subprocess.run(fable_cmd, cwd=root, env=env, capture_output=True, text=True)
+            self.assertNotEqual(wrong_family.returncode, 0)
+            self.assertIn("model verification failed", wrong_family.stderr)
+            env["FIXTURE_MODEL"] = "claude-fable-99"
+            result = subprocess.run(fable_cmd, cwd=root, env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(env["FIXTURE_MODEL"], result.stdout)
+            args = json.loads((root / "calls.jsonl").read_text().splitlines()[-1])
+            self.assertEqual(args[args.index("--model") + 1], "fable")
 
 
 if __name__ == "__main__":
