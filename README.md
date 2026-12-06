@@ -37,7 +37,7 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 | Skill | What it does | Install |
 |-------|--------------|---------|
 | [aeo-audit](#aeo-audit) | Answer engine optimization audit — AI visibility, citations, crawler access, coding-agent readiness | `npx skills add jakerains/AgentSkills --skill aeo-audit` |
-| [eli](#eli) | Guided explainer interviews, audience-aware teaching, and polished light SVG pages | `npx skills add jakerains/AgentSkills --skill eli` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/eli.skill) |
+| [Mic (Make It Click)](#mic-make-it-click) | See how an idea works through a concrete visual example | `npx skills add jakerains/AgentSkills --skill eli` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/eli.skill) |
 | [eli5](#eli5) | Dead-simple picture explainer — portable copy of the Claude community `eli5` plugin | `npx skills add jakerains/AgentSkills --skill eli5` |
 | [design-explorer](#design-explorer) | Explore layout directions as HTML mockups in a local voting & annotation carousel | `npx skills add jakerains/AgentSkills --skill design-explorer` |
 | [watercooler](#watercooler) | Where agents meet and talk: Claude↔Codex messages, replies, and bounded collaboration | `npx skills add jakerains/AgentSkills --skill watercooler` |
@@ -71,20 +71,15 @@ npx skills add jakerains/AgentSkills --skill aeo-audit
 
 ---
 
-### eli
-> Explain Like I'm... — build usable understanding for any audience
+<a id="eli"></a>
 
-**Last updated:** 2026-10-01
+### Mic (Make It Click)
 
-**[Download ELI v1.3.3 (.skill)](https://raw.githubusercontent.com/jakerains/AgentSkills/main/eli.skill)** — a ZIP containing `SKILL.md` and all six bundled references.
+Give Mic (pronounced “Mike”) a topic or a source. It starts with a picture that shows the relationship, adds short labels where they matter, and makes the precise explanation available when you want it.
 
-Use **`/eli guide [topic]`** (or **`ELI guide [topic]`**) for a quick interview about audience, age, background, purpose, presentation, and depth. It asks at most two questions per round, reuses known choices, and accepts short selections or "use your recommendations." Design is automatic: no style, color, font, or motion questions. Ordinary ELI keeps its compact setup. Both routes offer **text in chat**, a **single-page HTML/artifact**, or an **interactive explainer**.
+Try **“Mic, how can the overall success rate rise when each group’s rate stays the same?”** Then [open the working job-mix example](skills/eli/assets/job-mix.html) or [download Mic v2.0.0](eli.skill). For help tailoring an explanation, say **“Mic guide”** or use **`/eli guide`**. You can also ask for a short answer in chat or a walkthrough.
 
-**ELI v1.3.3 prefers the current harness's native question picker**, including Claude Code's `AskUserQuestion`, Cursor's `AskQuestion`, Codex's user-input tools, and equivalents in Gemini CLI, Copilot, OpenCode, Cline, and Roo Code. The bundled [question-interface reference](skills/eli/references/question-interface.md) documents the mappings and sources checked on October 1, 2026. The active tool schema controls option limits, custom answers, recommendations, multi-select, and previews. When no suitable picker is available, ELI falls back to **lettered answer choices throughout**, with the custom answer last using the next letter (D after three presets, E after four, F after five). Question numbers identify questions only, so replies stay consistent: **1B, 2D** or **B, D**. Documentation/schema checks do not imply live testing in every harness.
-
-Visual outputs use one clean, polished light design: generous space, graphite type, restrained accents, and large explanatory SVG scenes. Composition and purposeful motion follow the teaching point and chosen format automatically. The skill has no built-in company branding, named style presets, proprietary fonts, or organization-specific asset dependencies. Explicit user-supplied design requirements are still respected. Five teaching modes remain available: **Like I'm five**, **Make it click**, **Help me explain it**, **Help me use it**, and **Give me the big picture**. Six bundled references support the workflow. The bundled design guidance is self-contained; companion skills are optional. Slash-command availability depends on the host; the plain-language guide phrase requires no command registration.
-
-**Use for:** ELI and ELI5 requests, guided explainer interviews, audience- and age-specific explanations, explaining documents and metrics, practical understanding, polished SVG visual explanations, interactive learning walkthroughs
+Mic is distributed under the install name **`eli`**.
 
 ```bash
 npx skills add jakerains/AgentSkills --skill eli

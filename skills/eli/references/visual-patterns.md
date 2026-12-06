@@ -5,6 +5,7 @@ Read this for a visual page or interactive walkthrough. Apply the standard light
 ## Contents
 
 - [Default: polished, light, and visually led](#default-polished-light-and-visually-led)
+- [Big graphics, few words at every level](#big-graphics-few-words-at-every-level)
 - [Large SVG scenes, with purpose](#large-svg-scenes-with-purpose)
 - [Motion and optional helper skills](#motion-and-optional-helper-skills)
 - [Start with the teaching point, not the controls](#start-with-the-teaching-point-not-the-controls)
@@ -14,6 +15,8 @@ Read this for a visual page or interactive walkthrough. Apply the standard light
 - [Accessible and readable by design](#accessible-and-readable-by-design)
 - [Match the current environment](#match-the-current-environment)
 - [Validate what the result claims to do](#validate-what-the-result-claims-to-do)
+
+- [Teaching references](#teaching-references)
 
 ## Default: polished, light, and visually led
 
@@ -26,6 +29,21 @@ Use one consistent, general-purpose design for ordinary visual requests and guid
 - **Controls:** use a small set of familiar controls beside the state they affect. Preserve an existing project's real components when building within it. A standalone explainer should use ordinary accessible HTML controls without requiring a particular application or framework.
 
 Keep the output's identity appropriate to its subject. Do not import a company's logos, proprietary typeface, product names, or named illustration system merely to describe or achieve the standard design. Use relevant supplied identity assets only when the requested subject or project calls for them.
+
+## Big graphics, few words at every level
+
+The default deliverable is a picture explainer: the reader sees the idea before reading its explanation. This is the standard for all ages, expertise levels, and modes, not a special treatment reserved for Like I'm five.
+
+- **Picture first:** make the explanatory scene the dominant part of each stage. Show the actual relationship, change, or mechanism with recognizable objects, meaningful positions, and readable connections. A large decorative icon above an essay is not a picture explanation.
+- **Small reading load:** aim for a short heading, a few direct labels, and one or two short explanatory sentences per stage. Keep words beside what they explain. When more is needed, split the concept into another visual step instead of shrinking the type or adding a paragraph wall. These are composition guides, not a word limit that can override accuracy.
+- **Depth on demand:** keep the first view simple. Put derivations, technical detail, additional examples, sources, or speaker notes in clearly labeled optional panels. Keep a condition, exception, or uncertainty visible when hiding it would change the main conclusion.
+- **Better explanation at every level:** change the chosen examples, assumed knowledge, vocabulary, and precision. A beginner may see a familiar analogy plus its real-world mapping; an engineer may see the real components and a boundary case. Both receive large diagrams and short text, with further visual steps for extra depth.
+- **Meaning over decoration:** use still illustrations, before/after comparisons, or a few purposeful reveals as the concept requires. Interaction must expose a useful rule or change; do not add controls or motion just to make the page feel elaborate.
+- **Accessible depth:** supply meaningful descriptions and equivalent text for graphics, and keep optional detail keyboard-accessible. Few visible words is not permission to remove accessible explanations.
+
+For example, a simple caching page can show a request taking a short route to a saved answer and a longer route to fetch a missing answer. A deeper version can add a separate scene showing what happens when the saved answer expires. Both should make the route and outcome visible; the deeper version should not become the same drawing surrounded by several paragraphs. Ground the actual mechanism in the supplied source or label a simplified example.
+
+Before delivery, scan only the pictures, labels, and takeaways. If they do not communicate the main idea, improve the drawing or sequence before adding prose. Then check the full explanation for accuracy and accessible equivalents.
 
 ## Large SVG scenes, with purpose
 
@@ -124,3 +142,11 @@ Review visual quality separately from technical correctness: the standard light 
 For a claimed self-contained file, check its actual dependencies, not just its extension. Inspect external script and style references, images and CSS URLs, imports, embedded-frame sources, and network calls. A library may initiate requests even when its entry script is bundled. Separate this technical check from judging whether a human learned the idea.
 
 Without runtime tools, inspect the code and describe that as inspection, not an executed browser test. After delivery, provide the real file or workspace reference and any essential limitations. Do not repeat the entire lesson in chat.
+
+
+## Teaching references
+
+- Put a label where the reader needs it and highlight the part that changes. Richard Mayer reviews the evidence for signaling, spatial contiguity, and removing distracting material. [Using multimedia for e-learning](https://doi.org/10.1111/jcal.12197)
+- Let a reader change an assumption and inspect the consequence. Bret Victor's reactive documents show this pattern in practice. [Explorable Explanations](https://worrydream.com/ExplorableExplanations/)
+- Start an abstract idea with a concrete experiment. Seeing Theory uses a coin toss to connect probability to observed outcomes. [Basic Probability](https://seeing-theory.brown.edu/basic-probability/index.html)
+- Give complex graphics a short identifying description and an accessible equivalent for the relationships and values they convey. [W3C WAI complex images tutorial](https://www.w3.org/WAI/tutorials/images/complex/)

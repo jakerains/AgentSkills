@@ -1,6 +1,6 @@
 # Explanation patterns
 
-Consult this guide when a substantial explanation needs a teaching approach or an earlier explanation did not land. Select one main pattern, not a collection of obligatory sections. These are ELI authoring choices, not a claim that one method fits every learner.
+Consult this guide when a substantial explanation needs a teaching approach or an earlier explanation did not land. Select one main pattern, not a collection of obligatory sections. These are Mic authoring choices, not a claim that one method fits every learner.
 
 ## Choose the shape of understanding
 

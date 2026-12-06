@@ -72,8 +72,8 @@
     {
       "name": "eli",
       "source": "./skills/eli",
-      "description": "Explain any subject through five audience-aware modes with text, visual pages, or interactive walkthroughs, supported by bundled source-grounding and teaching references.",
-      "version": "1.2.0",
+      "description": "Mic (Make It Click) turns a topic into a visual explanation with a concrete example and optional depth.",
+      "version": "2.0.0",
       "tags": [
         "explanation",
         "teaching",

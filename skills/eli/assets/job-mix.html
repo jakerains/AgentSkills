@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How can the success rate rise? · Mic</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #202d2b; background: #fafaf6; font: 1rem/1.5 system-ui,sans-serif; }
+main { max-width: 52rem; margin: auto; padding: clamp(1.25rem,5vw,4rem) clamp(1rem,4vw,3rem); }
+h1 { max-width: 22ch; margin: 0 0 .65rem; font: bold clamp(2rem,4.8vw,3.25rem)/1.06 Georgia,serif; letter-spacing: -.035em; }
+p { margin: .5rem 0 1rem; }
+figure { margin: 1.5rem 0 .8rem; padding: clamp(1rem,3vw,1.75rem); background: white; border: 1px solid #c8d1ca; border-radius: 12px; }
+fieldset { padding: 0; border: 0; margin: 0 0 1.25rem; }
+legend { font-weight: 650; margin-bottom: .5rem; }
+.choices { display: flex; gap: .4rem; flex-wrap: wrap; }
+label { position: relative; display: inline-block; cursor: pointer; }
+label input { position: absolute; opacity: 0; }
+label span { display: block; padding: .35rem .75rem; border: 1px solid #839089; border-radius: 6px; }
+input:checked + span { background: #24564c; color: white; }
+input:focus-visible + span, summary:focus-visible { outline: 3px solid #d46c31; outline-offset: 3px; }
+.score { font: 700 clamp(2.5rem,7vw,4rem)/1 Georgia,serif; color: #24564c; }
+.row { margin-top: 1rem; }
+.row strong { font-size: .95rem; }
+.batches { display: grid; gap: .3rem; margin: .35rem 0; }
+.batch { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: .3rem; max-width: 35rem; }
+.job { height: clamp(.85rem,2.5vw,1.45rem); border: 1px solid #71817a; border-radius: 3px; }
+.success { background: #24564c; border-color: #24564c; }
+figcaption,.note { font-size: .88rem; color: #4b5954; }
+figcaption { margin-top: .8rem; }
+details { padding: .85rem 0; border-top: 1px solid #c8d1ca; }
+summary { font-weight: 650; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>How can the success rate rise when the work hasn’t improved?</h1>
+<p>Imagine 40 jobs. Eight in every ten short jobs succeed. For long jobs, four in every ten succeed. Try changing how many of each kind come in.</p>
+<figure>
+  <fieldset><legend>Mix of jobs</legend><div class="choices">
+    <label><input type="radio" name="mix" value="1" checked><span>Mostly long</span></label>
+    <label><input type="radio" name="mix" value="2"><span>Equal mix</span></label>
+    <label><input type="radio" name="mix" value="3"><span>Mostly short</span></label>
+  </div></fieldset>
+  <div role="status" aria-live="polite" aria-atomic="true"><strong class="score" id="rate">50%</strong> <span id="total">· 20 of 40 jobs succeed</span></div>
+  <div class="row"><strong id="short-label">Short jobs · 8 of 10 succeed</strong><div class="batches" id="short" aria-hidden="true"></div></div>
+  <div class="row"><strong id="long-label">Long jobs · 12 of 30 succeed</strong><div class="batches" id="long" aria-hidden="true"></div></div>
+  <figcaption>Each row is ten jobs. Filled marks are successes. Outlined marks are the rest.</figcaption>
+</figure>
+<p>Swapping ten long jobs for ten short ones replaces four successes with eight. The overall rate rises because the mix changed.</p>
+<details><summary>See the calculation</summary>
+<p id="math">8 short-job successes + 12 long-job successes = 20 successes. 20 ÷ 40 = 50%.</p>
+<p>This is a <strong>weighted average</strong>. Each group contributes in proportion to its share of the 40 jobs. Simply averaging 80% and 40% gives the right answer when the two groups have equal sizes.</p>
+</details>
+<noscript><p>With 20 short and 20 long jobs, 24 of 40 succeed (60%). With 30 short and 10 long, 28 of 40 succeed (70%).</p><style>fieldset { display:none }</style></noscript>
+</main>
+<script>
+function drawGroup(id, count, perTen, title) {
+  const batches = document.getElementById(id);
+  batches.replaceChildren();
+  for (let batch = 0; batch < count; batch++) {
+    const row = document.createElement('div');
+    row.className = 'batch';
+    for (let job = 0; job < 10; job++) {
+      const mark = document.createElement('span');
+      mark.className = job < perTen ? 'job success' : 'job';
+      row.append(mark);
+    }
+    batches.append(row);
+  }
+  document.getElementById(id + '-label').textContent = title + ' · ' + count * perTen + ' of ' + count * 10 + ' succeed';
+}
+function render(shortBatches) {
+  const longBatches = 4 - shortBatches;
+  const shortSuccesses = shortBatches * 8;
+  const longSuccesses = longBatches * 4;
+  const total = shortSuccesses + longSuccesses;
+  const percent = total / 40 * 100;
+  drawGroup('short', shortBatches, 8, 'Short jobs');
+  drawGroup('long', longBatches, 4, 'Long jobs');
+  document.getElementById('rate').textContent = percent + '%';
+  document.getElementById('total').textContent = '· ' + total + ' of 40 jobs succeed';
+  document.getElementById('math').textContent = shortSuccesses + ' short-job successes + ' + longSuccesses + ' long-job successes = ' + total + ' successes. ' + total + ' ÷ 40 = ' + percent + '%.';
+}
+document.querySelector('fieldset').addEventListener('change', event => render(Number(event.target.value)));
+render(Number(document.querySelector('input:checked').value));
+</script>
+</body>
+</html>

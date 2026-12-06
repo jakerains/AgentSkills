@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mic (Make It Click)"
+  short_description: "See how an idea works through a concrete visual example."
+  default_prompt: "Use $eli to make this click for me visually."
