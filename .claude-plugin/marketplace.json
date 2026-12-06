@@ -83,6 +83,19 @@
       ]
     },
     {
+      "name": "eli",
+      "source": "./skills/eli",
+      "description": "Compatibility updates for existing ELI installs. New users should install MiC.",
+      "version": "3.0.0",
+      "tags": [
+        "explanation",
+        "teaching",
+        "enablement",
+        "plain-language",
+        "visual-learning"
+      ]
+    },
+    {
       "name": "jake-speak",
       "source": "./skills/jake-speak",
       "description": "Explain technical or complicated subjects and decisions to Jake in clear, high-level language",
@@ -180,7 +193,7 @@
     {
       "name": "worktree-bootstrap",
       "source": "./skills/worktree-bootstrap",
-      "description": "Provision a freshly-created git worktree so its dev server runs like the main checkout: copies gitignored env files from the main checkout, installs node_modules with the repo's package manager (pnpm/npm/yarn/bun), and \u2014 for Next.js \u2014 checks the Turbopack workspace-root pin that prevents nested-worktree dev-server freezes. Works for any JS/TS repo.",
+      "description": "Provision a freshly-created git worktree so its dev server runs like the main checkout: copies gitignored env files from the main checkout, installs node_modules with the repo's package manager (pnpm/npm/yarn/bun), and — for Next.js — checks the Turbopack workspace-root pin that prevents nested-worktree dev-server freezes. Works for any JS/TS repo.",
       "version": "1.0.0",
       "tags": [
         "git",

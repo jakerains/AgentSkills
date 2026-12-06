@@ -71,6 +71,8 @@ npx skills add jakerains/AgentSkills --skill aeo-audit
 
 ---
 
+<a id="eli"></a>
+
 ### MiC (Make It Click)
 
 Give MiC (pronounced “Mike”) a topic or a source. It starts with a picture that shows the relationship, adds short labels where they matter, and makes the precise explanation available when you want it.
@@ -80,6 +82,8 @@ Try **“MiC, how can the overall success rate rise when each group’s rate sta
 ```bash
 npx skills add jakerains/AgentSkills --skill mic
 ```
+
+Already installed ELI? Run `npx skills update eli` in the original install scope. Your existing `eli` command receives the current MiC instructions, examples, and references. Use `-g` for a global install or `-p` for a project install.
 
 ---
 
