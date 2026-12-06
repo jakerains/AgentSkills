@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deep Research"
+  short_description: "Follow the evidence and resolve conflicting claims"
+  default_prompt: "Use $deep-research to investigate my question and give me a report with citations."
