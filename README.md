@@ -39,7 +39,7 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 | [aeo-audit](#aeo-audit) | Answer engine optimization audit — AI visibility, citations, crawler access, coding-agent readiness | `npx skills add jakerains/AgentSkills --skill aeo-audit` |
 | [MiC (Make It Click)](#mic-make-it-click) | See how an idea works through a concrete visual example | `npx skills add jakerains/AgentSkills --skill mic` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/mic.skill) |
 | [eli5](#eli5) | Dead-simple picture explainer — portable copy of the Claude community `eli5` plugin | `npx skills add jakerains/AgentSkills --skill eli5` |
-| [deep-research](#deep-research) | Investigate one question, follow the evidence, and report findings with citations | `npx skills add ./skills/deep-research --agent codex` |
+| [deep-research](#deep-research) | Investigate one question, follow the evidence, and report findings with citations | `npx skills add jakerains/AgentSkills --skill deep-research --agent codex` |
 | [design-explorer](#design-explorer) | Explore layout directions as HTML mockups in a local voting & annotation carousel | `npx skills add jakerains/AgentSkills --skill design-explorer` |
 | [watercooler](#watercooler) | Where agents meet and talk: Claude↔Codex messages, replies, and bounded collaboration | `npx skills add jakerains/AgentSkills --skill watercooler` |
 | [codex-handoff](#codex-handoff) | Claude Code→an existing Codex Desktop task via `codex queue` | `npx skills add jakerains/AgentSkills --skill codex-handoff` |
@@ -113,7 +113,7 @@ Deep Research chooses the next source based on what it learns. When two sources 
 Try **“Use $deep-research to investigate whether our published upgrade instructions still work for someone on last year’s version. Cite the docs and the implementation.”** Ask for a Markdown file if you want to keep the report in your project.
 
 ```bash
-npx skills add ./skills/deep-research --agent codex
+npx skills add jakerains/AgentSkills --skill deep-research --agent codex
 ```
 
 ---
