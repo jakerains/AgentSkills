@@ -1,0 +1,45 @@
+{
+  "skill_name": "immersive-slides",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a short immersive presentation called Soundcheck for a band about to rehearse. In this illustrative mix, two instruments compete for the same frequency range. Turning the whole mix up keeps their level ratio the same. Carving space in the competing part can make the lead easier to distinguish. Give me an expressive, playable offline HTML file. It must also work in silence. Make it feel like a performance.",
+      "expected_output": "Playable standalone HTML whose causal explanation stays accurate through the interaction.",
+      "files": [],
+      "assertions": [
+        "Playable offline HTML opens without failed external requests or JavaScript page errors.",
+        "Desktop and tablet layouts fit the viewport width.",
+        "The viewer can operate the presentation using the keyboard.",
+        "The illustrated whole-mix gain preserves the relative levels.",
+        "Carving the competing part produces a distinguishable visual change with sound off."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a playable offline HTML explainer for industrial design students about why a thermostat uses two thresholds. Walk this illustrative heater through readings 19.9, 20.1, 19.9, 20.1 °C, starting ON. Show a single 20 °C threshold chattering, then a controller that switches OFF at or above 20.5 and ON at or below 19.5, retaining its state between them. Let the audience operate something and see it switch both ways. Make the visual idea memorable.",
+      "expected_output": "Playable standalone HTML whose causal explanation stays accurate through the interaction.",
+      "files": [],
+      "assertions": [
+        "Playable offline HTML opens without failed external requests or JavaScript page errors.",
+        "Desktop and tablet layouts fit the viewport width.",
+        "The viewer can operate the presentation using the keyboard.",
+        "The four supplied readings cause alternating states with the single threshold and retain ON inside the two-threshold band.",
+        "Manual operation switches the two-threshold controller OFF at 20.5 and ON at 19.5."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make three or four continuous, pretty realistic, clickable scenes about thermal inertia in an old brick theater. Show an exterior growing abruptly colder while massive brick and interior warmth respond on different timescales. Keep one recognizable focal element across cuts, avoid visible slide interface or explanatory panels, and make the relationship understandable visually with optional hidden notes.",
+      "expected_output": "Standalone offline WebGL and a normal click-through run showing the transitions, the held shots, and the delayed response without explanatory panels.",
+      "files": [],
+      "assertions": [
+        "The film uses the whole viewport and no persistent navigation chrome.",
+        "Click and keyboard controls run the full sequence from the ordinary opening to the final hold.",
+        "A shared object or motion can be identified on both sides of each edit.",
+        "The exterior cools before the interior in visible scene state.",
+        "The explanation can be understood with sound muted and notes closed.",
+        "A reviewer inspects the moving handoffs and the final compositions at desktop and tablet widths."
+      ]
+    }
+  ]
+}

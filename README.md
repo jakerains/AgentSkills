@@ -40,6 +40,7 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 | [MiC (Make It Click)](#mic-make-it-click) | See how an idea works through a concrete visual example | `npx skills add jakerains/AgentSkills --skill mic` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/mic.skill) |
 | [eli5](#eli5) | Dead-simple picture explainer — portable copy of the Claude community `eli5` plugin | `npx skills add jakerains/AgentSkills --skill eli5` |
 | [deep-research](#deep-research) | Investigate one question, follow the evidence, and report findings with citations | `npx skills add jakerains/AgentSkills --skill deep-research --agent codex` |
+| [immersive-slides](#immersive-slides) | Turn a talk into a full-screen, click-through 3D presentation | `npx skills add jakerains/AgentSkills --skill immersive-slides` |
 | [design-explorer](#design-explorer) | Explore layout directions as HTML mockups in a local voting & annotation carousel | `npx skills add jakerains/AgentSkills --skill design-explorer` |
 | [watercooler](#watercooler) | Where agents meet and talk: Claude↔Codex messages, replies, and bounded collaboration | `npx skills add jakerains/AgentSkills --skill watercooler` |
 | [codex-handoff](#codex-handoff) | Claude Code→an existing Codex Desktop task via `codex queue` | `npx skills add jakerains/AgentSkills --skill codex-handoff` |
@@ -114,6 +115,24 @@ Try **“Use $deep-research to investigate whether our published upgrade instruc
 
 ```bash
 npx skills add jakerains/AgentSkills --skill deep-research --agent codex
+```
+
+---
+
+### immersive-slides
+
+**Last updated:** 2026-12-07
+
+Turn notes, research, or a talk into a playable presentation. Each click advances the camera or changes something in the scene. Start with a phrase from the talk that can carry a second, physical meaning. An “opening on Thursday,” for example, can become a room in a calendar where the audience picks up an appointment ticket.
+
+The default output is one offline HTML file. Ask for a Claude Artifact or a presentation site when you want another format. The skill includes Three.js starters, a Blender collection exporter, and guides for community models and ElevenLabs music and sound effects.
+
+Try **“Use $immersive-slides to turn my speaker notes into a three-minute presentation. Build a physical reveal around the main idea and deliver one offline HTML file.”**
+
+[Browse the skill](skills/immersive-slides/SKILL.md) · [Download the skill ZIP](https://raw.githubusercontent.com/jakerains/AgentSkills/main/immersive-slides.zip) · [Download the offline transition example](https://raw.githubusercontent.com/jakerains/AgentSkills/main/skills/immersive-slides/assets/frame-study.html)
+
+```bash
+npx skills add jakerains/AgentSkills --skill immersive-slides
 ```
 
 ---

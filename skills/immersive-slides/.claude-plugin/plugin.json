@@ -1,0 +1,7 @@
+{
+  "name": "immersive-slides",
+  "description": "Build full-screen, click-through presentations from speaker notes with cinematic 3D scenes, physical metaphors, and offline HTML playback.",
+  "version": "1.0.0",
+  "author": { "name": "Jake Rains" },
+  "skills": ["./"]
+}

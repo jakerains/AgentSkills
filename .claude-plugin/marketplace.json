@@ -96,6 +96,13 @@
       ]
     },
     {
+      "name": "immersive-slides",
+      "source": "./skills/immersive-slides",
+      "description": "Build full-screen, click-through presentations from speaker notes with cinematic 3D scenes, physical metaphors, and offline HTML playback.",
+      "version": "1.0.0",
+      "tags": ["presentations", "threejs", "blender", "storytelling", "html", "audio"]
+    },
+    {
       "name": "jake-speak",
       "source": "./skills/jake-speak",
       "description": "Explain technical or complicated subjects and decisions to Jake in clear, high-level language",
