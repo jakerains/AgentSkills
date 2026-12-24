@@ -1,0 +1,7 @@
+{
+  "name": "genealogy-research",
+  "description": "Trace ancestors through archival records, document uncertain links, and build a searchable offline family tree.",
+  "version": "1.0.0",
+  "author": { "name": "Steve Ruiz", "url": "https://github.com/steveruizok" },
+  "skills": ["./"]
+}

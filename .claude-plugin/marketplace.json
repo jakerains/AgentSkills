@@ -96,6 +96,13 @@
       ]
     },
     {
+      "name": "genealogy-research",
+      "source": "./skills/genealogy-research",
+      "description": "Trace ancestors through archival records, document uncertain links, and build a searchable offline family tree.",
+      "version": "1.0.0",
+      "tags": ["genealogy", "family-history", "archives", "research"]
+    },
+    {
       "name": "immersive-slides",
       "source": "./skills/immersive-slides",
       "description": "Build full-screen, click-through presentations from speaker notes with cinematic 3D scenes, physical metaphors, and offline HTML playback.",

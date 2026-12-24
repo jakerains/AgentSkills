@@ -40,6 +40,7 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 | [MiC (Make It Click)](#mic-make-it-click) | See how an idea works through a concrete visual example | `npx skills add jakerains/AgentSkills --skill mic` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/mic.skill) |
 | [eli5](#eli5) | Dead-simple picture explainer — portable copy of the Claude community `eli5` plugin | `npx skills add jakerains/AgentSkills --skill eli5` |
 | [deep-research](#deep-research) | Investigate one question, follow the evidence, and report findings with citations | `npx skills add jakerains/AgentSkills --skill deep-research --agent codex` |
+| [genealogy-research](#genealogy-research) | Trace ancestors from records and build an interactive family tree | `npx skills add jakerains/AgentSkills --skill genealogy-research` |
 | [immersive-slides](#immersive-slides) | Turn a talk into a full-screen, click-through 3D presentation | `npx skills add jakerains/AgentSkills --skill immersive-slides` |
 | [design-explorer](#design-explorer) | Explore layout directions as HTML mockups in a local voting & annotation carousel | `npx skills add jakerains/AgentSkills --skill design-explorer` |
 | [watercooler](#watercooler) | Where agents meet and talk: Claude↔Codex messages, replies, and bounded collaboration | `npx skills add jakerains/AgentSkills --skill watercooler` |
@@ -116,6 +117,27 @@ Try **“Use $deep-research to investigate whether our published upgrade instruc
 ```bash
 npx skills add jakerains/AgentSkills --skill deep-research --agent codex
 ```
+
+---
+
+### genealogy-research
+> Trace a family line backward and see which records support each relationship.
+
+**Last updated** 2026-12-24
+
+Start with a person and the details you know. The skill checks each generation against archival records, flags conflicting evidence, and lists what would settle each open question. It builds a searchable offline family tree, JSON and CSV exports, and an optional ZIP for sharing.
+
+**Use for** family history, ancestor research, sourced family trees, and genealogy reports.
+
+```bash
+npx skills add jakerains/AgentSkills --skill genealogy-research
+```
+
+Try **“Use genealogy-research to trace my grandmother’s parents from this census page. Cite each source and flag any uncertain matches.”**
+
+The tracker and tree builder use Node.js (tested on Node 24). The browser tools use Google Chrome and `playwright-core`. Search defaults to the signed-in Firecrawl CLI and can use credits. Use `--engine=startpage` for browser search without Firecrawl. See the [skill instructions](skills/genealogy-research/SKILL.md) for setup.
+
+Adapted from [Steve Ruiz’s original skill](https://gist.github.com/steveruizok/9741dbc3726334adbc037f7316aa1914) with Firecrawl support, ad filtering, and a fix for the image viewer.
 
 ---
 
