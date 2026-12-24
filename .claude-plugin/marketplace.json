@@ -26,6 +26,13 @@
       ]
     },
     {
+      "name": "astra-3d-studio",
+      "source": "./skills/astra-3d-studio",
+      "description": "Run an end-to-end 3D studio for photorealistic scenes, walkable worlds, and cinematics across Three.js/WebGPU, Blender 5.2 MCP, Unreal Engine 5.9 MCP, and custom C++ renderers",
+      "version": "1.0.0",
+      "tags": ["3d", "threejs", "blender", "unreal", "webgpu", "codex", "mcp"]
+    },
+    {
       "name": "codex-handoff",
       "source": "./skills/codex-handoff",
       "description": "From Claude Code, send an explicitly authorized, provenance-labelled result or work handoff into a specific existing Codex Desktop task through codex queue.",

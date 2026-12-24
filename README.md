@@ -36,6 +36,7 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 
 | Skill | What it does | Install |
 |-------|--------------|---------|
+| [astra-3d-studio](#astra-3d-studio) | End-to-end 3D studio workflow for AI coding agents across Three.js/WebGPU, Blender 5.2 MCP, Unreal 5.9 MCP, and C++ renderers | `npx skills add jakerains/AgentSkills --skill astra-3d-studio` |
 | [aeo-audit](#aeo-audit) | Answer engine optimization audit — AI visibility, citations, crawler access, coding-agent readiness | `npx skills add jakerains/AgentSkills --skill aeo-audit` |
 | [MiC (Make It Click)](#mic-make-it-click) | See how an idea works through a concrete visual example | `npx skills add jakerains/AgentSkills --skill mic` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/mic.skill) |
 | [eli5](#eli5) | Dead-simple picture explainer — portable copy of the Claude community `eli5` plugin | `npx skills add jakerains/AgentSkills --skill eli5` |
@@ -56,6 +57,21 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 | [shot-list](#shot-list) | Generate professional shot lists from screenplays | `npx skills add jakerains/AgentSkills --skill shot-list` |
 | [video-director](#video-director) | Guide agent-made films through story, motion, sound, and frame-level review with any renderer | `npx skills add jakerains/AgentSkills --skill video-director` |
 | [worktree-bootstrap](#worktree-bootstrap) | Make a new git worktree run its dev server like main | `npx skills add jakerains/AgentSkills --skill worktree-bootstrap` |
+
+---
+
+### astra-3d-studio
+> End-to-end 3D studio workflow for photorealistic scenes, walkable worlds, games, and cinematics
+
+**Last updated:** 2026-12-18
+
+Adapted from [@0xMovez](https://x.com/0xMovez/status/2133949526553567667)'s prompting course on running a realistic 3D studio with a lead coding agent. The skill covers studio architecture, engine selection across Three.js/WebGPU, Blender 5.2 MCP, Unreal Engine 5.9 MCP, and custom C++ renderers, a deterministic render-look-fix harness, location-scout briefs, file-isolated subagents, Persistent mode steering, asset-desk approval gates, and a measured shipping checklist.
+
+**Use for:** Photorealistic 3D scenes, walkable browser worlds, games, cinematics, Three.js + WebGPU + TSL, Blender 5.2 MCP, Unreal Engine 5.9 MCP, custom C++ ray tracers, Playwright and FFmpeg screenshot harnesses, location-scout briefs, Persistent mode director notes, fal/Higgsfield/Tripo asset generation
+
+```bash
+npx skills add jakerains/AgentSkills --skill astra-3d-studio
+```
 
 ---
 
