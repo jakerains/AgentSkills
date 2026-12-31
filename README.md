@@ -36,6 +36,7 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 
 | Skill | What it does | Install |
 |-------|--------------|---------|
+| [agent-verification-loop](#agent-verification-loop) | Audit and harden a repo's tests, linting, CI, and QA so coding-agent changes are verifiable before merge | `npx skills add jakerains/AgentSkills --skill agent-verification-loop` |
 | [aeo-audit](#aeo-audit) | Answer engine optimization audit — AI visibility, citations, crawler access, coding-agent readiness | `npx skills add jakerains/AgentSkills --skill aeo-audit` |
 | [MiC (Make It Click)](#mic-make-it-click) | See how an idea works through a concrete visual example | `npx skills add jakerains/AgentSkills --skill mic` · [Download .skill](https://raw.githubusercontent.com/jakerains/AgentSkills/main/mic.skill) |
 | [eli5](#eli5) | Dead-simple picture explainer — portable copy of the Claude community `eli5` plugin | `npx skills add jakerains/AgentSkills --skill eli5` |
@@ -56,6 +57,21 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 | [shot-list](#shot-list) | Generate professional shot lists from screenplays | `npx skills add jakerains/AgentSkills --skill shot-list` |
 | [video-director](#video-director) | Guide agent-made films through story, motion, sound, and frame-level review with any renderer | `npx skills add jakerains/AgentSkills --skill video-director` |
 | [worktree-bootstrap](#worktree-bootstrap) | Make a new git worktree run its dev server like main | `npx skills add jakerains/AgentSkills --skill worktree-bootstrap` |
+
+---
+
+### agent-verification-loop
+> Audit and harden a repo's verification loop so agent-written changes can be trusted at review
+
+**Last updated:** 2026-12-31
+
+Adapted from Ben Holmes ([@BHolmesDev](https://x.com/BHolmesDev/status/2138010573598032078)), "It's time to fix your agent's verification loop." The skill audits tests, linting, type checks, CI, QA, property testing, and formal methods, then runs a phased Lean → Fast → Robust plan. It inventories runners, timings, funnel coverage, and implementation-coupled tests into `VERIFICATION_AUDIT.md`, then trims low-value tests, speeds the per-turn checks, and adds QA, property tests, or TLA+ where the risk justifies them. JS/TS is the worked example; Python and Go equivalents are included. Vendor tools are optional.
+
+**Use for:** setting up or fixing testing for a repo agents work in, "fix my agent's verification loop", flaky or slow test suites, deleting implementation-coupled tests, Playwright E2E on critical funnels, Jest to Vitest migration, faster linting, CI parallelization, QA agents against staging, property-based testing, TLA+ race-condition checks, making agent PRs trustworthy to merge
+
+```bash
+npx skills add jakerains/AgentSkills --skill agent-verification-loop
+```
 
 ---
 
