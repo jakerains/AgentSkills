@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Juicebox</title>
+    <link rel="stylesheet" href="/app.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23ff5716'/%3E%3C/svg%3E"
+    />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand"><span class="citrus"></span>Juicebox</span><span class="slash">/</span>
+      <button id="projects" class="plain" title="Switch project">
+        <span id="project">Designs</span><i data-icon="chevron-down"></i>
+      </button>
+      <span class="space"></span>
+      <button id="redesign" title="Redesign an existing screen" aria-label="Redesign">
+        <i data-icon="layers"></i><span>Redesign</span>
+      </button>
+      <button id="new" title="New brief"><i data-icon="plus"></i><span>New brief</span></button>
+      <span id="target" class="truncate" hidden></span
+      ><button id="export" class="outline" title="Export ZIP" disabled>
+        <i data-icon="download"></i><span>Export</span>
+      </button>
+      <button id="handoff" class="primary" disabled>
+        Hand off<span> to Codex</span><i data-icon="arrow-up-right"></i>
+      </button>
+    </header>
+    <div id="layout">
+      <aside>
+        <div class="provider"><strong>Juice 1</strong><span id="connection">via OpenRouter</span></div>
+        <div class="fields" id="review" hidden>
+          <div class="label">Redesign <span id="reviewState"></span></div>
+          <label for="designBrief">Project brief</label>
+          <textarea id="designBrief" maxlength="12000"></textarea>
+          <label for="keep">Keep in every option</label>
+          <textarea id="keep" maxlength="6000"></textarea>
+          <div id="designList"></div>
+          <div id="submitDesigns">
+            <label class="consent"
+              ><input id="withShots" type="checkbox" checked /> Send the current screenshots</label
+            >
+            <button id="runDesigns" class="primary">
+              Generate three directions<i data-icon="arrow-right"></i>
+            </button>
+            <small>3 paid requests via OpenRouter</small>
+          </div>
+          <button id="viewSet" class="outline"><i data-icon="layout-grid"></i>Show all four</button>
+          <button id="pair" class="outline"><i data-icon="columns-2"></i>Compare with Current</button>
+          <div id="reviewHint" class="hint"></div>
+        </div>
+        <div class="fields" id="regular">
+          <div id="newName" hidden>
+            <label for="name">Project</label
+            ><input id="name" maxlength="96" placeholder="Project name" />
+          </div>
+          <label for="prompt">Brief</label>
+          <textarea
+            id="prompt"
+            maxlength="32000"
+            placeholder="Describe the page, the audience and how it should feel."
+          ></textarea>
+          <div class="label"><span>References</span><span id="count">0 / 4</span></div>
+          <div id="references"></div>
+          <input
+            id="upload"
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
+            multiple
+            hidden
+          />
+          <div id="loaded" class="hint" hidden></div>
+          <hr />
+          <label for="direction">New direction</label>
+          <textarea
+            id="direction"
+            maxlength="3000"
+            placeholder="Try a quieter, type-led cover."
+          ></textarea>
+          <div class="runActions">
+            <button id="generate" class="primary">
+              <span>Generate variation</span><i data-icon="arrow-right"></i>
+            </button>
+            <select id="copies" aria-label="Number of designs">
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="3">3×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <small id="billing">Uses OpenRouter credits</small>
+        </div>
+        <button id="history">
+          <i data-icon="history"></i>Run history<span class="space"></span><span id="runs"></span>
+        </button>
+      </aside>
+      <main>
+        <nav>
+          <button id="briefToggle" title="Toggle brief"><i data-icon="panel-left"></i></button>
+          <div id="tabs">
+            <button data-tab="preview" class="on">Preview</button><button data-tab="code">Code</button
+            ><button data-tab="assets">Assets</button>
+          </div>
+          <span class="space"></span>
+          <div id="devices">
+            <button data-viewport="desktop" title="Desktop" aria-label="Desktop">
+              <i data-icon="monitor"></i>
+            </button>
+            <button data-viewport="mobile" title="Mobile" aria-label="Mobile">
+              <i data-icon="smartphone"></i>
+            </button>
+            <button data-viewport="both" title="Both sizes">
+              <i data-icon="panels-left-bottom"></i>Both
+            </button>
+          </div>
+          <button id="compare"><i data-icon="columns-2"></i>Compare</button>
+          <button id="expand" title="Focus preview"><i data-icon="maximize"></i></button>
+        </nav>
+        <section id="stage" aria-label="Design preview"></section>
+        <footer>
+          <div id="strip" aria-label="Saved designs"></div>
+          <div id="actions">
+            <button id="reference" class="outline">
+              <i data-icon="git-branch"></i>Use as reference
+            </button>
+            <button id="notes" title="Record what to keep or change">
+              <i data-icon="message-square"></i>Review notes
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <dialog id="modal">
+      <div class="modalhead">
+        <h2></h2>
+        <button aria-label="Close" id="close"><i data-icon="x"></i></button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <template id="prepareForm">
+      <form id="captureForm">
+        <label for="projectName">Project</label>
+        <input id="projectName" required maxlength="96" placeholder="Field Recordings" />
+        <label for="inputType">Current design</label>
+        <select id="inputType">
+          <option value="url">Local preview</option>
+          <option value="files">Upload screenshots</option>
+          <option value="saved">Selected Juicebox design</option>
+        </select>
+        <div id="address">
+          <label for="localUrl">Local page URL</label>
+          <input id="localUrl" type="url" placeholder="http://localhost:5173/dashboard" />
+          <small>Uses a fresh browser with no login. Use screenshots for private screens.</small>
+        </div>
+        <div id="fileSource" hidden>
+          <label for="desktopFile">Desktop screenshot</label>
+          <input id="desktopFile" type="file" accept="image/png,image/jpeg,image/webp" />
+          <label for="mobileFile">Phone screenshot (optional)</label>
+          <input id="mobileFile" type="file" accept="image/png,image/jpeg,image/webp" />
+        </div>
+        <label for="task">What does this screen help people do?</label>
+        <textarea
+          id="task"
+          required
+          maxlength="12000"
+          placeholder="Listeners browse a collection and play a recording."
+        ></textarea>
+        <label for="mustKeep">Keep in every option</label>
+        <textarea
+          id="mustKeep"
+          required
+          maxlength="6000"
+          placeholder="Track titles, archive navigation and playback controls."
+        ></textarea>
+        <small>Capturing Current is free. Review it before generating.</small>
+        <div role="status" id="captureError"></div>
+        <button id="captureButton" class="primary" type="submit">Capture Current</button>
+      </form>
+    </template>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

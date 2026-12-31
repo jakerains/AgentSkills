@@ -47,3 +47,10 @@ __pycache__/
 
 # Firecrawl cache
 .firecrawl/
+
+# Keep the repository marketplace, while ignoring personal agent data.
+!/.agents/
+/.agents/*
+!/.agents/plugins/
+/.agents/plugins/*
+!/.agents/plugins/marketplace.json

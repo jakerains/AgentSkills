@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "juicebox": {
+      "command": "node",
+      "args": [
+        "src/mcp.mjs"
+      ],
+      "cwd": "./",
+      "startup_timeout_sec": 25,
+      "tool_timeout_sec": 135
+    }
+  }
+}

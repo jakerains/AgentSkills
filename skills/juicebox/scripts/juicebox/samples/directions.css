@@ -1,0 +1,100 @@
+/* Authored demo layouts. Keep the exact same player and track on every cover. */
+.reimagined main {
+  background: #f6f3e9;
+  isolation: isolate;
+}
+.reimagined main::before {
+  inset: 13vh 49% 22vh 4vw;
+  border-radius: 3px;
+  background-position: 58% 60%;
+}
+.reimagined main::after {
+  display: none;
+}
+.reimagined article {
+  position: absolute;
+  left: 55%;
+  top: 26%;
+  margin: 0;
+}
+.reimagined h1 {
+  font:
+    normal min(9vw, 15vh)/0.91 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+}
+.reimagined footer {
+  background: none;
+  color: #222;
+  padding: 3vh 0;
+  left: 4vw;
+  right: 4vw;
+  width: auto;
+  border-top: 1px solid #24241f;
+}
+.reimagined #play {
+  background: #193423;
+  color: #fff;
+}
+.reimagined i {
+  background: #284a38;
+}
+.wildcard main {
+  background: #ff572d;
+  color: #1b1916;
+}
+.wildcard main::before {
+  inset: 11% 2% 19% 46%;
+  clip-path: circle(closest-side);
+  filter: grayscale(1) contrast(1.2);
+  background-position: 50% 70%;
+}
+.wildcard main::after {
+  background: #ff572d;
+  mix-blend-mode: normal;
+  inset: 46% 28% auto auto;
+  transform: translate(50%, -50%);
+  width: 4%;
+  z-index: 0;
+}
+.wildcard h1 {
+  font-size: min(16vw, 22vh);
+  text-transform: uppercase;
+  line-height: 0.98;
+}
+.wildcard footer {
+  color: #fff4db;
+  background: #1b1916;
+  padding-block: 3vh;
+}
+.wildcard #play {
+  background: #fff4db;
+}
+.wildcard i {
+  background: #ff6e47;
+}
+@media (max-width: 650px) {
+  .reimagined main::before {
+    inset: 10% 6% 49%;
+  }
+  .reimagined article {
+    left: 6%;
+    top: 55%;
+  }
+  .reimagined h1 {
+    font-size: 15vw;
+  }
+  .wildcard main::before {
+    inset: 7% 5% 48%;
+  }
+  .wildcard main::after {
+    inset: 29.5% 50% auto auto;
+    width: 8%;
+  }
+  .wildcard article {
+    margin-top: 47vh;
+  }
+  .wildcard h1 {
+    font-size: min(22vw, 12vh);
+  }
+}

@@ -123,6 +123,13 @@
       ]
     },
     {
+      "name": "juicebox",
+      "source": "./skills/juicebox",
+      "description": "Review Juice 1 designs, compare redesigns and annotate details locally with your own OpenRouter account.",
+      "version": "0.5.0",
+      "tags": ["design", "redesign", "openrouter", "juice", "mcp"]
+    },
+    {
       "name": "kain-personality",
       "source": "./skills/kain-personality",
       "description": "Invoke the Kain Jares / GenAIAlien personality for writing, product reactions, parody concepts, and image prompts",

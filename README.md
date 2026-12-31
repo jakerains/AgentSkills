@@ -42,6 +42,7 @@ Click a skill to jump to its details below (each section has a one-click-copy in
 | [deep-research](#deep-research) | Investigate one question, follow the evidence, and report findings with citations | `npx skills add jakerains/AgentSkills --skill deep-research --agent codex` |
 | [genealogy-research](#genealogy-research) | Trace ancestors from records and build an interactive family tree | `npx skills add jakerains/AgentSkills --skill genealogy-research` |
 | [immersive-slides](#immersive-slides) | Turn a talk into a full-screen, click-through 3D presentation | `npx skills add jakerains/AgentSkills --skill immersive-slides` |
+| [Juicebox](#juicebox) | Compare Juice 1 redesigns, annotate details and hand selected notes to your agent | [Full Codex plugin](docs/juicebox.md) · `npx skills add jakerains/AgentSkills --skill juicebox` |
 | [design-explorer](#design-explorer) | Explore layout directions as HTML mockups in a local voting & annotation carousel | `npx skills add jakerains/AgentSkills --skill design-explorer` |
 | [watercooler](#watercooler) | Where agents meet and talk: Claude↔Codex messages, replies, and bounded collaboration | `npx skills add jakerains/AgentSkills --skill watercooler` |
 | [codex-handoff](#codex-handoff) | Claude Code→an existing Codex Desktop task via `codex queue` | `npx skills add jakerains/AgentSkills --skill codex-handoff` |
@@ -156,6 +157,29 @@ Try **“Use $immersive-slides to turn my speaker notes into a three-minute pres
 ```bash
 npx skills add jakerains/AgentSkills --skill immersive-slides
 ```
+
+---
+
+### Juicebox
+
+Compare your current design with Evolution, Reimagined and Wildcard. Pick a direction, mark areas to keep, change or avoid, and bring selected crops and notes into Codex. The library stays on your computer. Generation uses your own OpenRouter credits.
+
+**Last updated** 2026-12-31 · **Version** 0.5.0
+
+For the panel and chat attachments, install the **full Codex plugin**.
+
+```bash
+codex plugin marketplace add jakerains/AgentSkills
+codex plugin add juicebox@agentskills
+```
+
+For the standalone skill with a local browser viewer, use the Skills CLI.
+
+```bash
+npx skills add jakerains/AgentSkills --skill juicebox
+```
+
+Choose one route. See [setup, browser requirements and a free first test](docs/juicebox.md).
 
 ---
 

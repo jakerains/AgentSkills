@@ -1,0 +1,26 @@
+{
+  "name": "juicebox",
+  "version": "0.5.0",
+  "description": "Design with Juice 1 through OpenRouter and mark parts of saved designs for Codex.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Juicebox",
+    "shortDescription": "Compare and annotate designs",
+    "longDescription": "Review screens from your current project, try three redesign directions and attach selected details from different layouts to a single Codex message. Saved designs and review notes stay on this computer. Generating a design uses your OpenRouter credits.",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "brandColor": "#FB5916",
+    "defaultPrompt": [
+      "Open Juicebox and show my saved designs.",
+      "Prepare a redesign of this screen for review before spending credits.",
+      "Use my attached Juicebox selections to explain the proposed changes."
+    ]
+  }
+}

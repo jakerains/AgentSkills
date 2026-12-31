@@ -1,0 +1,12 @@
+{
+  "name": "agentskills",
+  "interface": { "displayName": "Jake's Agent Skills" },
+  "plugins": [
+    {
+      "name": "juicebox",
+      "source": { "source": "local", "path": "./skills/juicebox/scripts/juicebox" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Creativity"
+    }
+  ]
+}

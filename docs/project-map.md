@@ -11,8 +11,13 @@ Personal agent skills library (`skills/`), installable via `npx skills add jaker
 - `README.md` — skill catalog and install commands
 - `CLAUDE.md` / `AGENTS.md` — skill-creation guidance for coding agents
 - `.claude-plugin/` — marketplace metadata
+- `.agents/plugins/marketplace.json` — Codex plugin catalog. Other agent installation data stays ignored.
 
 ## Skills
+
+### Juicebox
+
+[Juicebox setup](juicebox.md) covers the Codex plugin and the browser workflow. The Skills CLI and Claude Code use `skills/juicebox/`. The Codex marketplace points directly to its bundled `scripts/juicebox/` plugin, so both paths share one runtime. `scripts/sync-juicebox.mjs` refreshes the distribution from a verified Juicebox build.
 
 ### watercooler
 

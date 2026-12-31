@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fieldwork · Dawn Chorus</title>
+    <style>
+      @font-face {
+        font-family: Anton;
+        src: url(data:font/woff2;base64,{{font}});
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          clamp(14px, 1.65vw, 22px) Arial,
+          sans-serif;
+        color: #161713;
+      }
+      main {
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        padding: 4vh 4vw;
+        isolation: isolate;
+      }
+      main:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url({{photo}}) 57% 50% / cover;
+        z-index: -2;
+      }
+      main:after {
+        content: '';
+        position: absolute;
+        width: 29vw;
+        aspect-ratio: 1;
+        top: 13vh;
+        right: 12vw;
+        background: #f34b10;
+        mix-blend-mode: multiply;
+        border-radius: 50%;
+        z-index: -1;
+      }
+      nav,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+      }
+      nav b {
+        font-weight: 900;
+        font-size: 1.5em;
+        letter-spacing: -0.06em;
+      }
+      small {
+        font: 600 0.78em monospace;
+        letter-spacing: 0.06em;
+      }
+      article {
+        margin-top: 9vh;
+      }
+      h1 {
+        font:
+          normal min(17vw, 20vh)/0.97 Anton,
+          sans-serif;
+        letter-spacing: -0.04em;
+        margin: 2vh 0;
+      }
+      footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(transparent, #0c1509a0);
+        padding: 8vh 4vw 5vh;
+        color: white;
+      }
+      #play {
+        cursor: pointer;
+        font-size: 1.25em;
+        border: 0;
+        background: #fff;
+        color: #10120d;
+        border-radius: 50%;
+        width: 2.6em;
+        flex: none;
+        aspect-ratio: 1;
+      }
+      #wave {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 3px;
+      }
+      i {
+        height: 12px;
+        background: white;
+        flex: 1;
+        border-radius: 2px;
+      }
+      .mono main:before {
+        filter: grayscale(1);
+      }
+      .mono main:after {
+        display: none;
+      }
+      .mono h1 {
+        font-family: Georgia, serif;
+        font-size: min(16vw, 18vh);
+        font-style: italic;
+        line-height: 0.87;
+      }
+      @media (max-width: 600px) {
+        main {
+          padding: 3vh 6vw;
+        }
+        article {
+          margin-top: 12vh;
+        }
+        main:after {
+          right: 4vw;
+          top: 10vh;
+        }
+        footer {
+          gap: 10px;
+        }
+        #wave {
+          gap: 1px;
+        }
+      }
+    </style>
+  </head>
+  <body class="{{tone}}">
+    <main>
+      <nav><b>Fieldwork</b><small>STUDY / 03</small></nav>
+      <article>
+        <small>VOL. 03 &nbsp; / &nbsp; HOKKAIDO</small>
+        <h1>Dawn<br />Chorus</h1>
+      </article>
+      <footer>
+        <button id="play" aria-label="Simulate playback">▶</button>
+        <div id="wave"></div>
+        <small id="time">04:26</small>
+      </footer>
+    </main>
+    <script>
+      const btn = document.getElementById('play'),
+        wave = document.getElementById('wave'),
+        time = document.getElementById('time');
+      for (let i = 0; i < 93; i++) {
+        const line = document.createElement('i');
+        line.style.height = 3 + Math.abs(Math.sin(i * 78) * Math.cos(i * 0.32)) * 30 + 'px';
+        wave.append(line);
+      }
+      let t = 0,
+        clock;
+      btn.onclick = () => {
+        if (clock) {
+          clearInterval(clock);
+          clock = null;
+          btn.textContent = '▶';
+          return;
+        }
+        btn.textContent = 'Ⅱ';
+        clock = setInterval(() => {
+          t = (t + 1) % 266;
+          time.textContent = '0' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+          [...wave.children].forEach((i, n) => (i.style.opacity = n / 93 < t / 266 ? 0.5 : 1));
+        }, 1000);
+      };
+    </script>
+  </body>
+</html>
