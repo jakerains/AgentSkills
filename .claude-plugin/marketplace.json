@@ -26,6 +26,13 @@
       ]
     },
     {
+      "name": "agent-verification-loop",
+      "source": "./skills/agent-verification-loop",
+      "description": "Audit and harden a repo's tests, linting, CI, and QA so coding-agent changes are verifiable before merge",
+      "version": "1.0.0",
+      "tags": ["testing", "verification", "ci", "playwright", "vitest", "property-testing", "agents"]
+    },
+    {
       "name": "codex-handoff",
       "source": "./skills/codex-handoff",
       "description": "From Claude Code, send an explicitly authorized, provenance-labelled result or work handoff into a specific existing Codex Desktop task through codex queue.",
